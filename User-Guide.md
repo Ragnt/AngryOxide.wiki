@@ -10,7 +10,7 @@ AO can seem overwhelming at first view, this guide should help you understand th
 
 ![STATUS BAR](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/status.png)
 
-### Information / Description:* 
+### Information / Description:
 * **Interfaces:** The interface AngryOxide is currently running with.
 * **MacAddr:** The MAC Address that AngryOxide is using for rogue messages (Both as an AP and Client, unless "shadowing" another device).
 * **Frequency:** The current frequency/channel AngryOxide is running on.
