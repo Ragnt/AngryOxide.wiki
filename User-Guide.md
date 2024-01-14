@@ -62,6 +62,8 @@ The stations panel holds all information about unassociated stations that AngryO
 
 The handshakes panel holds all information about EAPOL Messages AngryOxide has seen, organized into their respective Handshakes.
 
+TLDR; When a handshake says "OK" you will generate a .hc22000 file ready to be cracked.
+
 It is important to note that AO is conducting several types of logical validation to ensure all Handshakes listed here are valid:
 
 * Temporal Validation
