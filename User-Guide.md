@@ -29,6 +29,7 @@ The Access Points panel hold all the information about Access Points and any det
 ![Access Points](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/AP1.png)
 
 ### Columns / Rows:
+* **TGT:** This AP has been identified as a [Target]().
 * **MAC Address:** The Mac Address of the Access Point
 * **CH:** The channel AP last detected on.
 * **RSSI:** The Last RSSI value of the AP (Blank means we have not detected a frame FROM this AP yet, just TO).
@@ -36,7 +37,6 @@ The Access Points panel hold all the information about Access Points and any det
 * **SSID:** The SSID of the AP. Blank indicates we have not seen this yet, or that it is Hidden. Hidden will be eventually be displayed if we detect it.
 * **Clients:** The number of clients this AP has.
 * **Tx:** The number of times we have transmitted frames (attacked) this AP (or client).
-* **MFP:** Is Management Frame Protection required for this Access Point?
 * **4wHS:** A check here means we have collected a complete (validated) Four Way Handshake for this AP.
 * **PMKID:** A check here means we have collected a PMKID for this AP.
 
@@ -99,3 +99,6 @@ The selected row show useful information about the FourWayHandshake:
 * **M3:** A check here indicates that this EAPOL is an EAPOL Message 3.
 * **M4:** A check here indicates that this EAPOL is an EAPOL Message 4.
 * **PM:** A check here indicates this message contained a PMKID.
+
+
+# Handshakes Panel
