@@ -29,7 +29,7 @@ The Access Points panel hold all the information about Access Points and any det
 ![Access Points](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/AP1.png)
 
 ### Columns / Rows:
-* **TGT:** This AP has been identified as a [Target]().
+* **TGT:** This AP has been identified as a [Target](https://github.com/Ragnt/AngryOxide/wiki/User-Guide/#targets).
 * **MAC Address:** The Mac Address of the Access Point
 * **CH:** The channel AP last detected on.
 * **RSSI:** The Last RSSI value of the AP (Blank means we have not detected a frame FROM this AP yet, just TO).
@@ -100,5 +100,47 @@ The selected row show useful information about the FourWayHandshake:
 * **M4:** A check here indicates that this EAPOL is an EAPOL Message 4.
 * **PM:** A check here indicates this message contained a PMKID.
 
+***
+# Targets
 
-# Handshakes Panel
+Targets in AO can be used as a way to limit your interactions to a set of Access Points.
+
+You can add targets on the command line by supplying them with the `-t` or `--target` parameter:
+
+```bash
+angryoxide -i wlan0 -t aabbccddeeff -t 112233445566 -t AA:BB:CC:11:22:33 -t SSID -t 'SSID-*'
+```
+An important note about targets is that they will automatically proliferate, meaning when the SSID associated to a MAC Target is found, it will automatically add that SSID as a target. If another MAC is found with the SAME SSID, it will automatically add that MAC as a target now too. This allows you to target multiple Access Points based on a single starting MAC or SSID.
+
+It is also important to note that AO does not "pair" SSID and MAC targets together as being "associated", even if they are. This allows the dynamic targeting that is useful in real-world environments against a wide range of targets.
+
+### SSID Targets:
+
+SSID Targets are used to match against Access Point SSID's. Glob-matching is supported, with the following characters supported for glob:
+
+> ```
+> ? matches any single character. (If the literal_separator option is enabled, then ? can never match a path separator.)
+> * matches zero or more characters. (If the literal_separator option is enabled, then * can never match a path separator.)
+> {a,b} matches a or b where a and b are arbitrary glob patterns. (N.B. Nesting {...} is not currently allowed.)
+> [ab] matches a or b where a and b are characters. Use [!ab] to match any character except for a and b.
+> Metacharacters such as * and ? can be escaped with character class notation. e.g., [*] matches *
+> ```
+
+**Note that SSID targets are case sensitive, unless glob-matching is used.**
+
+### MAC Targets:
+
+MAC targets are used to match against Access Point mac address's. These are NOT case sensitive, and support both ":" and "-" delimiters (or none at all).
+
+Examples:
+
+> ```
+> aabbccddeeff - Lowercase without delimiter
+> aa:bb:cc:dd:ee:ff - Lowercase with ":"
+> aa-bb-cc-dd-ee-ff - Lowercase with "-"
+> AABBCCDDEEFF - Capitals without delimiter 
+> AA:BB:CC:DD:EE:FF - Capitals with ":"
+> AA-BB-CC-DD-EE-FF - Capitals with "-"
+> aAbbcCddEeFf - Mixed Case
+> ```
+
