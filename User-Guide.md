@@ -2,11 +2,48 @@
 
 AO can seem overwhelming at first view, this guide should help you understand the information being presented to you when running the tool.
 
+# Default Behavior
+
+```
+sudo angryoxide -i wlan0
+```
+
+By specifying only the network interface, AngryOxide will run autonomously, actively, and with zero regard for nearby networks on channels 1, 6, and 11.
+
+The purpose of this tool is NOT to act as a denial of service, and by default it will still rate-limit attacks to be as undetectable by users, while still effective in producing valid hashlines.
+
+You can customize the behavior of AO using the command-line arguments found in the --help.
+
+# Help
+
+```
+❯ angryoxide --help
+Does awesome things... with wifi.
+
+Usage: angryoxide [OPTIONS] --interface <INTERFACE>
+
+Options:
+  -i, --interface <INTERFACE>  Interface to use
+  -c, --channel <CHANNEL>      Optional - Channel to scan. Will use "-c 1 -c 6 -c 11" if none specified
+  -b, --band <BAND>            Optional - Entire band to scan - will include all channels interface can support
+  -t, --target <TARGET>        Optional - Target (MAC or SSID) to attack - will attack everything if none specified
+  -o, --output <OUTPUT>        Optional - Output filename
+  -r, --rogue <ROGUE>          Optional - Tx MAC for rogue-based attacks - will randomize if excluded
+      --gpsd <GPSD>            Optional - Alter default HOST:Port for GPSD connection [default: 127.0.0.1:2947]
+      --autohunt               Optional - AO will auto-hunt all channels then lock in on the ones targets are on
+      --headless               Optional - Set the tool to headless mode without a UI. (useful with --autoexit)
+      --autoexit               Optional - AO will auto-exit when all targets have a valid hashline
+      --notransmit             Optional - Do not transmit - passive only
+      --nodeauth               Optional - Do NOT send deauths (will try other attacks only)
+      --notar                  Optional - Do not tar output files
+  -h, --help                   Print help
+  -V, --version                Print version
+```
 
 ***
+# UI
 
-
-# Status Bar:
+## Status Bar:
 
 ![STATUS BAR](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/status.png)
 
@@ -22,7 +59,7 @@ AO can seem overwhelming at first view, this guide should help you understand th
 
 
 ***
-# Access Points Panel
+## Access Points Panel
 
 The Access Points panel hold all the information about Access Points and any detected associated clients.
 
@@ -41,7 +78,7 @@ The Access Points panel hold all the information about Access Points and any det
 * **PMKID:** A check here means we have collected a PMKID for this AP.
 
 ***
-# Stations Panel
+## Stations Panel
 
 ![Stations](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/STATIONS.png)
 
@@ -56,7 +93,7 @@ The stations panel holds all information about unassociated stations that AngryO
 * **Probes:** The amount of probes we have seen from this station.
 
 ***
-# Handshakes Panel
+## Handshakes Panel
 
 ![Handshakes](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/HS1.png)
 
@@ -144,3 +181,28 @@ Examples:
 > aAbbcCddEeFf - Mixed Case
 > ```
 
+***
+
+# Auto Hunting
+
+The auto hunt functionality is designed to help you lock in on the channels your targets are using. The general flow is as follows:
+
+1. Set channel hop interval to 200ms.
+2. Add all channels on interface to hop channels list.
+3. Rapidly move through channels, identifying targets.
+**4. Channels will be cycled at a MINIMUM of three times, to help ensure all AP's matching the target are accurately located.**
+5. When all targets have been located set the hop interval back to 2000ms and set hop channels to target channels.
+6. Continue AO operation as normal.
+
+This process isn't perfect, but will help avoid having to run AO once to identify channels, and again to conduct attacks.
+
+***
+
+# Cracking .hc22000 Files
+
+You can visit [Hashcat](https://hashcat.net/hashcat/) to learn about how to crack the .hc22000 format, but as a quick example:
+
+```
+hashcat -a 0 -m 22000 hashes.hc22000 dictionary.txt
+hashcat -a 3 -m 22000 hashes.hc22000 ?d?d?d?d?d?d?d?d
+```
