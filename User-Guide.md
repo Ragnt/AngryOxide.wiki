@@ -147,9 +147,7 @@ You can add targets on the command line by supplying them with the `-t` or `--ta
 ```bash
 angryoxide -i wlan0 -t aabbccddeeff -t 112233445566 -t AA:BB:CC:11:22:33 -t SSID -t 'SSID-*'
 ```
-An important note about targets is that they will automatically proliferate, meaning when the SSID associated to a MAC Target is found, it will automatically add that SSID as a target. If another MAC is found with the SAME SSID, it will automatically add that MAC as a target now too. This allows you to target multiple Access Points based on a single starting MAC or SSID.
-
-It is also important to note that AO does not "pair" SSID and MAC targets together as being "associated", even if they are. This allows the dynamic targeting that is useful in real-world environments against a wide range of targets.
+**An important note about targets is that they will automatically proliferate, meaning when the SSID associated to a MAC Target is found, it will automatically add that SSID as a target. If another MAC is found with the SAME SSID, it will automatically add that MAC as a target now too. This allows you to target multiple Access Points based on a single starting MAC or SSID.**
 
 ### SSID Targets:
 
@@ -163,7 +161,7 @@ SSID Targets are used to match against Access Point SSID's. Glob-matching is sup
 > Metacharacters such as * and ? can be escaped with character class notation. e.g., [*] matches *
 > ```
 
-**Note that SSID targets are case sensitive, unless glob-matching is used.**
+**Note that SSID targets are case sensitive.**
 
 ### MAC Targets:
 
