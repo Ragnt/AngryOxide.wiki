@@ -54,7 +54,7 @@ Options:
 * **Runtime:** The runtime of the tool in HOURS : MINUTES : SECONDS.
 * **Frames #:** The number of frames collected and processed by AngryOxide to this point.
 * **Rate:** The number of frames processed in the last second. This is NOT averaged.
-* **Empty Reads:** The amount of times in the last second AngryOxide has emptied the socket buffer (no more packets to process). A high number is an indicator of good processing speed, 0 means we are behind and may start to drop frames.
+* **ERs:** The amount of times in the last second AngryOxide has emptied the socket buffer (no more packets to process). A high number is an indicator of good processing speed, 0 means we are behind and may start to drop frames.
 * **UI:** Whether or not the UI is _Paused_ or _Running_. Paused simply means the UI isn't getting updates, making it easy to read or copy from.
 
 
