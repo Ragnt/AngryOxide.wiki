@@ -63,19 +63,19 @@ Options:
 
 The Access Points panel hold all the information about Access Points and any detected associated clients.
 
-![Access Points](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/AP1.png)
+![Access Points](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/AP2.png)
 
 ### Columns / Rows:
 * **TGT:** This AP has been identified as a [Target](https://github.com/Ragnt/AngryOxide/wiki/User-Guide/#targets).
-* **MAC Address:** The Mac Address of the Access Point
-* **CH:** The channel AP last detected on.
-* **RSSI:** The Last RSSI value of the AP (Blank means we have not detected a frame FROM this AP yet, just TO).
+* **MAC Address:** The MAC Address of the Access Point
+* **CH:** The channel AP last detected on - the channel seen broadcasted by the AP, not the channel we were on when we saw it.
+* **RSSI:** The Last RSSI value of the AP in dbm (Blank means we have not detected a frame FROM this AP yet, just TO).
 * **Last:** The elapsed time since we last saw a frame from this AP.
 * **SSID:** The SSID of the AP. Blank indicates we have not seen this yet, or that it is Hidden. Hidden will be eventually be displayed if we detect it.
 * **Clients:** The number of clients this AP has.
 * **Tx:** The number of times we have transmitted frames (attacked) this AP (or client).
 * **4wHS:** A check here means we have collected a complete (validated) Four Way Handshake for this AP.
-* **PMKID:** A check here means we have collected a PMKID for this AP.
+* **PMKID:** A check here means we have collected a PMKID (validated) for this AP.
 
 ***
 ## Stations Panel
