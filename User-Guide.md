@@ -27,11 +27,12 @@ Options:
   -c, --channel <CHANNEL>      Optional - Channel to scan. Will use "-c 1 -c 6 -c 11" if none specified
   -b, --band <BAND>            Optional - Entire band to scan - will include all channels interface can support
   -t, --target <TARGET>        Optional - Target (MAC or SSID) to attack - will attack everything if none specified
+  -w, --whitelist <WHITELIST>  Optional - Whitelist (MAC or SSID) to NOT attack
   -o, --output <OUTPUT>        Optional - Output filename
   -r, --rogue <ROGUE>          Optional - Tx MAC for rogue-based attacks - will randomize if excluded
       --gpsd <GPSD>            Optional - Alter default HOST:Port for GPSD connection [default: 127.0.0.1:2947]
       --autohunt               Optional - AO will auto-hunt all channels then lock in on the ones targets are on
-      --headless               Optional - Set the tool to headless mode without a UI. (useful with --autoexit)
+      --headless               Optional - Set the tool to headless mode without a UI. (useful with --headless)
       --autoexit               Optional - AO will auto-exit when all targets have a valid hashline
       --notransmit             Optional - Do not transmit - passive only
       --nodeauth               Optional - Do NOT send deauths (will try other attacks only)
@@ -181,6 +182,14 @@ Examples:
 
 ***
 
+***
+# Whitelist
+
+Using the same method as targets, you can also add networks to a whitelist, which will explicitly NOT attack a network once it has been identified as being whitelisted.
+
+This also proliferates, however you can expect initial attacks to still occur pre-proliferation if you do not explicitly specify a whitelist on the command line and instead expect it to proliferate via MAC or SSID.
+
+***
 # Auto Hunting
 
 The auto hunt functionality is designed to help you lock in on the channels your targets are using. The general flow is as follows:
