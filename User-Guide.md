@@ -101,13 +101,9 @@ The stations panel holds all information about unassociated stations that AngryO
 The handshakes panel holds all information about EAPOL Messages AngryOxide has seen, organized into their respective Handshakes.
 
 > The Handshakes list is a collection of every EAPOL message that is seen- IE every check mark is a unique EAPOL.
-
 > Check marks that are aggregated into a single row are assessed to be a part of a a single authentication sequence.
-
 > The goal is to receive EAPOL messages, validate they are of the same sequence using several validation techniques, and then confirm that we have all required parts of that sequence to form a valid hashline. This is when they are marked as "OK".
-
 > Seeing lots of EAPOL is the result of multiple sequences existing, and can be the result of frame retries or multiple attack attempts (because we are not seeing the entire authentication sequence and need to retry some time later).
-
 > When an AP has a 4wHS or PMKID it is no longer attacked, but you may still see passively collected EAPOL for that network.
 
 TLDR; When a handshake says "OK" you will generate a .hc22000 file ready to be cracked.
