@@ -17,6 +17,6 @@ You can find many more details about possible adapters [HERE](https://github.com
 | Panda    | PAU0A       | WiFi 5           | mt76x0u    | mt7610u     | *chefs kiss*                                       |
 | Panda    | PAU09       | WiFi 5           | RT5572     | rt5572      | No Active Monitor                                  |
 | Panda    | PAU03       | WiFi 4           | RT5370     | rt5370      | No Active Monitor                                  |
-| ALFA     | AWUS036NHA  | WiFi 4           |            | ar9271      | No Active Monitor                                  |
+| ALFA     | AWUS036NHA  | WiFi 4           | ath9k_htc  | ar9271      | No Active Monitor                                  |
 
 
