@@ -12,6 +12,8 @@ By specifying only the network interface, AngryOxide will run autonomously, acti
 
 The purpose of this tool is NOT to act as a denial of service, and by default it will still rate-limit attacks to be as undetectable by users, while still effective in producing valid hashlines.
 
+You can learn about the attack methodology and types at the [Attack Summaries](https://github.com/Ragnt/AngryOxide/wiki/Attack-Summaries) page.
+
 You can customize the behavior of AO using the command-line arguments found in the --help.
 
 # Help
