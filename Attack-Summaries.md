@@ -1,4 +1,4 @@
-![LOGO](screenshots/attacaksummaries.png)
+![LOGO](https://github.com/Ragnt/AngryOxide/blob/master/screenshots/attacaksummaries.png?raw=true)
 
 AngryOxide is capable of multiple attack methods that it runs simultaneously, all with the goal of obtaining a valid & complete hashline for hashcat to crack. The attack types consist of standard proven attacks, as well as the occasional "provisional" attacks that are included for testing but not yet proven as capable against networks.
 
